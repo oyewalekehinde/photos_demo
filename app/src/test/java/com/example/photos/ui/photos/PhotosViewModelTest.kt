@@ -1,7 +1,7 @@
-package com.example.recruitmenttask.ui.photos
+package com.example.photos.ui.photos
 
-import com.example.recruitmenttask.network.PlaceholderApiClient
-import com.example.recruitmenttask.network.model.Photo
+import com.example.photos.network.PlaceholderApiClient
+import com.example.photos.network.model.Photo
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers

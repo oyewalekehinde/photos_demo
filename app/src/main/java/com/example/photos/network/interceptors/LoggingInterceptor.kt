@@ -1,4 +1,4 @@
-package com.example.recruitmenttask.network.interceptors
+package com.example.photos.network.interceptors
 
 import android.util.Log
 import java.io.IOException

@@ -1,8 +1,8 @@
-package com.example.recruitmenttask.network
+package com.example.photos.network
 
-import com.example.recruitmenttask.network.model.Album
-import com.example.recruitmenttask.network.model.Photo
-import com.example.recruitmenttask.network.model.User
+import com.example.photos.network.model.Album
+import com.example.photos.network.model.Photo
+import com.example.photos.network.model.User
 import retrofit2.http.GET
 
 interface PlaceholderApiClient {

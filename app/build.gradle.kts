@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.recruitmenttask"
+    namespace = "com.example.photos"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.recruitmenttask"
+        applicationId = "com.example.photos"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

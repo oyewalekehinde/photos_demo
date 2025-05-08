@@ -1,4 +1,4 @@
-package com.example.recruitmenttask.ui.photodetail
+package com.example.photos.ui.photodetail
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.example.recruitmenttask.R
+import com.example.photos.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

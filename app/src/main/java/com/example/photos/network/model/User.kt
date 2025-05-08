@@ -1,4 +1,4 @@
-package com.example.recruitmenttask.network.model
+package com.example.photos.network.model
 
 import kotlinx.serialization.Serializable
 

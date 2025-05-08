@@ -1,7 +1,7 @@
-package com.example.recruitmenttask.architecture
+package com.example.photos.architecture
 
-import com.example.recruitmenttask.network.PlaceholderApiClient
-import com.example.recruitmenttask.network.interceptors.LoggingInterceptor
+import com.example.photos.network.PlaceholderApiClient
+import com.example.photos.network.interceptors.LoggingInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

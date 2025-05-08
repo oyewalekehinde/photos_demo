@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Recruitment Task"
+rootProject.name = "Photos"
 include(":app")
  

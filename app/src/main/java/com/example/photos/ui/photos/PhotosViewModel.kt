@@ -1,9 +1,9 @@
-package com.example.recruitmenttask.ui.photos
+package com.example.photos.ui.photos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.recruitmenttask.network.PlaceholderApiClient
-import com.example.recruitmenttask.network.model.Photo
+import com.example.photos.network.PlaceholderApiClient
+import com.example.photos.network.model.Photo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
