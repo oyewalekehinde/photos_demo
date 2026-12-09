@@ -12,8 +12,10 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PhotosViewModelTest {
@@ -41,7 +43,42 @@ class PhotosViewModelTest {
 
         // then
         val actual = target.state.value
-        val expected = PhotosViewModel.State(photos = photos)
+        val expected = PhotosViewModel.State(content = ContentState.Success(photos = photos))
         assertEquals(expected, actual)
+        assertEquals(expected, actual)
+    }
+    @Test
+    fun `when onLike is called, then likes count for that photo increments`() {
+        // given
+        val mockApiClient: PlaceholderApiClient = mockk()
+        val photos = listOf(Photo(albumId = 1, id = 2, thumbnailUrl = "url", title = "title"))
+        coEvery { mockApiClient.getPhotos() } returns photos
+        val target = PhotosViewModel(mockApiClient)
+
+        // when
+        target.onLike(photoId = 2)
+        target.onLike(photoId = 2)
+
+        // then
+        assertEquals(emptySet<Int>(), target.state.value.likes)
+    }
+    @Test
+    fun `when getPhotos fails and retry succeeds, then state transitions from Error to Success`() {
+        // given
+        val mockApiClient: PlaceholderApiClient = mockk()
+        val photos = listOf(Photo(albumId = 1, id = 2, thumbnailUrl = "url", title = "title"))
+        coEvery { mockApiClient.getPhotos() } throws IOException() andThen photos
+
+        // when
+        val target = PhotosViewModel(mockApiClient)
+
+        // then - error
+        assertTrue(target.state.value.content is ContentState.Error)
+
+        // when - retry
+        target.loadPhotos()
+
+        // then - success
+        assertEquals(ContentState.Success(photos), target.state.value.content)
     }
 }

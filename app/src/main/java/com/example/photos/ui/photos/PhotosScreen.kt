@@ -2,6 +2,7 @@ package com.example.photos.ui.photos
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,8 +42,9 @@ import com.example.photos.ui.theme.PhotosTheme
 @Composable
 fun PhotosScreen(
     state: State,
-    onCardClick: (String) -> Unit = {},
-    onLikeClick: (Int) -> Unit = {}
+    onCardClick: (Photo) -> Unit = {},
+    onLikeClick: (Int) -> Unit = {},
+    onRetryClick: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -50,18 +53,66 @@ fun PhotosScreen(
             )
         },
     ) { padding ->
-        LazyColumn(
-            contentPadding = PaddingValues(
-                start = Dimensions.small,
-                end = Dimensions.small,
-                top = padding.calculateTopPadding(),
-                bottom = padding.calculateBottomPadding()
-            ),
-            verticalArrangement = Arrangement.spacedBy(Dimensions.small),
-            modifier = Modifier.fillMaxSize()
-        ) {
-            items(state.photos) {
-                PhotoCard(it, onClick = { onCardClick(it.photoThumbnailUrl) }, onLikeClick = onLikeClick)
+        when (val content = state.content) {
+             ContentState.Loading ->{
+                 Box(
+                     modifier = Modifier
+                         .fillMaxSize()
+                         .padding(padding),
+                     contentAlignment = Alignment.Center,
+                 ) {
+                     Column(
+                         horizontalAlignment = Alignment.CenterHorizontally,
+                         verticalArrangement = Arrangement.spacedBy(Dimensions.small),
+                     ) {
+                         CircularProgressIndicator()
+                         Text(text = stringResource(R.string.network_loading))
+                     }
+                 }
+             }
+
+            is ContentState.Error -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Dimensions.small),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_cloud_off),
+                            contentDescription = stringResource(R.string.network_cloud_off_description),
+                        )
+                        Text(text = stringResource(R.string.photos_unable_to_load))
+                        Button(onClick = onRetryClick) {
+                            Text(text = stringResource(R.string.network_retry))
+                        }
+                    }
+                }
+            }
+              is       ContentState . Success -> {
+                LazyColumn(
+                    contentPadding = PaddingValues(
+                        start = Dimensions.small,
+                        end = Dimensions.small,
+                        top = padding.calculateTopPadding(),
+                        bottom = padding.calculateBottomPadding()
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(Dimensions.small),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(content.photos, key = { it.id }) {
+                        PhotoCard(
+                            photo = it,
+                            likes = if (it.id in state.likes) 1 else 0,
+                            onClick = { onCardClick(it) },
+                            onLikeClick = onLikeClick,
+                        )
+                    }
+                }
             }
         }
     }
@@ -70,10 +121,10 @@ fun PhotosScreen(
 @Composable
 private fun PhotoCard(
     photo: Photo,
+    likes: Int,
     onClick: () -> Unit,
     onLikeClick: (Int) -> Unit,
-
-) {
+    ) {
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth()
@@ -101,7 +152,7 @@ private fun PhotoCard(
                 ) {
                     Text(
                         modifier = Modifier.weight(1f),
-                        text = "Likes 0",
+                        text = "Likes $likes",
                         style = MaterialTheme.typography.bodySmall
                     )
                     Button(
@@ -144,10 +195,12 @@ private fun PhotosScreenPreview() {
     PhotosTheme {
         PhotosScreen(
             state = State(
-                photos = listOf(
-                    Photo(1, id = 1, title = "Photo 1", thumbnailUrl = "url"),
-                    Photo(2, id = 2, title = "Photo 2", thumbnailUrl = "url1"),
-                    Photo(3, id = 3, title = "Photo 3", thumbnailUrl = "url2"),
+                content = ContentState.Success(
+                    photos = listOf(
+                        Photo(1, id = 1, title = "Photo 1", thumbnailUrl = "url"),
+                        Photo(2, id = 2, title = "Photo 2", thumbnailUrl = "url1"),
+                        Photo(3, id = 3, title = "Photo 3", thumbnailUrl = "url2"),
+                    )
                 )
             ),
         )
